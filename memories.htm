@@ -1,0 +1,289 @@
+<!doctype html>
+<html>
+<head>
+	<meta content="text/html; charset=utf-8" http-equiv="Content-Type">
+	<title>Mary Walter</title>
+    <link href="//maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" type="text/css" media="all">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="//cache.getlazarus.org/styles/jquery.fancybox.css" rel="stylesheet" type="text/css" media="all">	
+	<style>
+		@import url('https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700;1,900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Yellowtail&display=swap')
+	</style>
+	<link href="/default.css" rel="stylesheet" type="text/css" media="all">
+</head>
+<body>
+	<div class="banner">
+		<div id="title">In Loving Memory of Mary Gillespie Walter</div>
+		<a href="/">Home</a>
+		<a class="selected" href="/memories.htm">Memories</a>
+		<a href="/helping.htm">Helping</a>
+	</div>
+	<div id="fade"></div>
+	<div class="content">
+	<h2 class="first" style="margin-left: 0; margin-right: 0; text-align: center;">She will always be remembered</h2>
+
+	<div class="gallery"></div>
+	</div>
+	</div>
+	
+	<footer></footer>
+	
+	<div id="peace"></div>
+	
+<script src="//ajax.googleapis.com/ajax/libs/jquery/2.1.3/jquery.min.js"></script>
+<script src="//cache.getlazarus.org/scripts/jquery.fancybox.min.js"></script>
+<script>
+
+function showcase() {
+	let data = [
+		{ 
+			group: "Here are a few photographs of mom in her early precocioius years (click a photo and use the arrow keys change photos)." 
+		},
+		{
+			image: "toddler.jpg",
+			caption: "Mom as a young girl giving her best pouty face.",
+		},
+		{
+			image: "mom-bro.jpg",
+			caption: "Mary with her mother and brother Marine Corps captain John B &quot;Jack&quot; Gillespie III (he died in World War II).",
+		},
+		{
+			image: "youngin.jpg",
+			caption: "Winning press accolades for her stunning looks.",
+		},
+		{
+			image: "face.jpg",
+			caption: "Mom posing for her senior yearbook photo.",
+		},
+		{
+			image: "mary-float.jpg",
+			caption: "Mary standing by on her homecoming court parade float. She's on the far left.",
+		},
+		{
+			image: "mary-maids.jpg",
+			caption: "Mom as a brides maid at her friend's wedding. She's second from the right.",
+		},
+		{
+			image: "mary-go-round.jpg",
+			caption: "Throwing the wedding boquete. Mom is on the far right.",
+		},
+		{
+			image: "seranade.jpg",
+			caption: "Mom being serenaded by one of her many suitors.",
+		},
+		{
+			image: "naughty.jpg",
+			caption: "Mom being naughty caught drinking and smoking.",
+		},
+		{ 
+			group: "And here are some photos of both mom and dad having fun before us kids came along." 
+		},
+		{
+			image: "jumped.jpg",
+			caption: "Mom courting dad by throwing herself on top of him.",
+		},
+		{
+			image: "boquete.jpg",
+			caption: "Their wedding day photos. They were married by a justice of the peace in Washington DC.",
+		},
+		{
+			image: "kissing.jpg",
+			caption: "Mom and dad kissing on their wedding day. Isn't that sweet?",
+		},
+		{
+			image: "wedding.jpg",
+			caption: "Spending time with friends in a garden on their wedding day.",
+		},
+		{
+			image: "mom-dad.jpg",
+			caption: "Mom and dad spending time reading quitely together as a couple.",
+		},
+		{
+			image: "pass2.jpg",
+			caption: "In their day a couple could share a passport. They loved spending time traveling through Europe.",
+		},
+		{ 
+			group: "Note there is a huge time gap in mom's photo history. Shortly after she had kids, she committed herself to avoiding the camera." 
+		},
+		{
+			image: "familty-train.jpg",
+			caption: "This is one of the only photos of mom with the dad and us kids to make it past her no photographs of mom rule.",
+		},
+		{ 
+			group: "And here are some of mom's real estate related photos from the late 1990s to the early 2000s." 
+		},
+		{
+			image: "headshot.jpg",
+			caption: "Professional mom poses for her real estate head shot.",
+		},
+		{
+			image: "hot-rod.jpg",
+			caption: "Mom was happy she got herself some new wheels. She really wanted to impress her clients.",
+		},
+		{
+			image: "real-work.jpg",
+			caption: "Mom hard at work, becoming the zen master of the new computerized digital MLS tools.",
+		},
+		{ 
+			group: "Mom loved talking about traveling and her time in Europe. We kids took her back several times." 
+		},
+		{
+			image: "bus-ride.jpg",
+			caption: "Mary positioned herself on a train in Spain traveling along the plains.",
+		},
+		{
+			image: "city-streets.jpg",
+			caption: "Mom walking down the city streets near her beloved Majorca Spain. She lived there for some years.",
+		},
+		{
+			image: "mark-mom-posed.jpg",
+			caption: "In 2001 Mom and Mark took a two week trip to visit Cathy during her second assignment to Italy. They visited Naples, the Amalfi Coast, Rome, Florence, Venice, and Verona.",
+		},
+		{
+			image: "many-olives.jpg",
+			caption: "Mom was delight to shopping for in a market olives near Napels Italy.",
+		},
+		{
+			image: "majorica.jpg",
+			caption: "In 2002, during a 3-week military exercise in Lisbon, Portugal, Mom stayed with Cathy at her hotel and showed her many of the places Mom and Dad had spent time during their two-year long tour of Europe in 1965-66.",
+		},
+		{
+			image: "you-and-old.jpg",
+			caption: "Mom visits with a little girl she knew when she lived in Span who is now older and has a little girl of her own.",
+		},
+		{
+			image: "ring-toss.jpg",
+			caption: "Mom visits Feista San Antonio and proudly shows off her winning bar ring toss.",
+		},
+		{ 
+			group: "Our family bond was strong, and she was loved with much affection. I am always camera shy." 
+		},
+		{
+			image: "nyc.jpg",
+			caption: "Vist visted the big apple as a family, with much thanks to her childhood friend Carolyn Levine.",
+		},
+		{
+			image: "thanksgiving.jpg",
+			caption: "Mom, Mark, and Cathy preparing thanksgiving meals for the troops on base.",
+		},
+		{
+			image: "cathyandmom.jpg",
+			caption: "Mom and Cathy hugging it out for the camera at USAF squadron HQ.",
+		},
+		{
+			image: "extended-family.jpg",
+			caption: "Mom, Cathy, and our extended family having a get together posing for photo op.",
+		},
+		{
+			image: "pinned-2.jpg",
+			caption: "Cathy getting pinned to USAF Lieutenant Colonel is a ceremony being assisted by mom.",
+		},
+		{
+			image: "nasa-movie.jpg",
+			caption: "Cathy, me, and mom preparing to watch the new 3D IIS movie feature at the KSC Visitors Center.",
+		},
+		{
+			image: "strike-pose.jpg",
+			caption: "Mary striking a pose for me on the couch while we were at home. She's chill.",
+		},
+		{ 
+			group: "In 2004 everyone threw mom a 70th birthday party at the Yen Yen chinese restaurant in Cocoa Beach." 
+		},
+		{
+			image: "surprise.jpg",
+			caption: "Mom acting suprise to see everyone at her party.",
+		},
+		{
+			image: "prawns.jpg",
+			caption: "Mom sitting in front of her all time favorite dish, Snow White Prawns, with her UNC college friend Helen Weaver.",
+		},
+		{
+			image: "stan-man.jpg",
+			caption: "Stan the man Sylvain and mom hugging it out. He was the best real estate broker in the business and a good friend.",
+		},
+		{
+			image: "party-me.jpg",
+			caption: "Me, Patti Bradshaw, and mom happy to see everyone at the party. I told you I was camera shy.",
+		},
+		{
+			image: "candles.jpg",
+			caption: "Mom preparing to blow our the candles on birthday cake, with her Mark on the ready.",
+		},
+		{ 
+			group: "At some point she was convinced to attend her 50th high school reunion in Upper Arlington, Ohio." 
+		},
+		{
+			image: "float.jpg",
+			caption: "Mom on a float with her high school classmates during a special day parade and celebration.",
+		},
+		{
+			image: "high-school-friends.jpg",
+			caption: "Mary with her high school friends at reunion. Carolyn Levine is in the white.",
+		},
+		{
+			image: "kay-mom-walt.jpg",
+			caption: "Mom with her good childhood friends, Kay and Walt.",
+		},
+		{
+			image: "mom-barb-2.jpg",
+			caption: "Mom and with friends at her cherished Scioto country club.",
+		},
+		{
+			image: "mom-barb.jpg",
+			caption: "More class of 1952 friends.",
+		},
+		{
+			image: "white-castle.jpg",
+			caption: "One of her all time favorite places to go as a kid in Ohio was to the White Castle burger joint. It was a special treat.",
+		},
+		{ 
+			group: "Recently I took advantage of mom and made her pose for some silly photographs. I have no shame." 
+		},
+			{ 
+			image: "beachswirl.jpg",
+			caption: "Lovely mom looks like an angel.",
+		},
+		{ 
+			image: "greenlush.jpg",
+			caption: "Who douldn't fall in love with that smile",
+		},
+		{ 
+			image: "pinkperls.jpg",
+			caption: "Mary is guilty of something, but of what we don't know",
+		},
+	];
+	
+	let center = "<center>";
+	
+	for (let i = 0; i < data.length; i++) {
+		let group = data[i].group;
+			if (group == undefined)
+			{
+				center +=
+`
+<a caption="${data[i].caption}" rel="a" class="fancybox tooltip" 
+href="//cache.getlazarus.org/images/mary/large/${data[i].image}"><img src="//cache.getlazarus.org/images/mary/thumb/${data[i].image}"></a>
+`;
+			}
+			else
+			{
+				center += `<p>${group}</p>`
+			}
+
+	}
+	center += "</center>";
+
+	document.querySelector(".gallery").innerHTML = center;
+	$(".fancybox").fancybox({ scrolling: "yes", });	
+}
+
+showcase();
+	
+</script>	
+
+
+	
+</body>
+</html>
+<head>

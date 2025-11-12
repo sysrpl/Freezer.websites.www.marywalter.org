@@ -1,0 +1,89 @@
+<!doctype html>
+<html>
+<head>
+	<meta content="text/html; charset=utf-8" http-equiv="Content-Type">
+	<title>Brightwaters Gang Photos</title>
+    <link href="//maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" type="text/css" media="all">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="//cache.getlazarus.org/styles/jquery.fancybox.css" rel="stylesheet" type="text/css" media="all">	
+	<style>
+		@import url('https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700;1,900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Yellowtail&display=swap')
+	</style>
+	<link href="/default.css" rel="stylesheet" type="text/css" media="all">
+</head>
+<body>
+	<div class="banner">
+		<div id="title">Brightwaters Gang Photos</div>
+	</div>
+	<div id="fade"></div>
+	<div class="content">
+	<h2 class="first" style="margin-left: 0; margin-right: 0; text-align: center;">Gallery</h2>
+
+	<div class="gallery"></div>
+	</div>
+	</div>
+	
+	<footer></footer>
+	
+<script src="//ajax.googleapis.com/ajax/libs/jquery/2.1.3/jquery.min.js"></script>
+<script src="//cache.getlazarus.org/scripts/jquery.fancybox.min.js"></script>
+<script>
+
+function showcase() {
+	let data = [
+		{ 
+			group: "Here are a few photographs of our Brightwaters gang consisting of Anthony, Kenny, and Scott (click a photo and use the arrow keys change photos)." 
+		},
+		{
+			image: "bright-fish.jpg",
+			caption: "Here is the complete gang preparing for a day of fishing starting in Anthony's backyard.",
+		},
+		
+		{
+			image: "bright-beach.jpg",
+			caption: "And here is the gang on the beach preparing our plan to fishing later that day by catching sand fleas for bait.",
+		},
+		{
+			image: "bright-balogh.jpg",
+			caption: "From left to right, Anthony, Mrs Balogh, and Kenny as we get ready to leave a park together.",
+		},
+		{
+			image: "walter-soccer.jpg",
+			caption: "Orange Tide soccer had a perfect undefeated season. From left to right front row Kenny, Scott, Mitch, Anthony, BJ, back row Mr Balogh, George, Darren, Jeff, Mike, Andrew, and Mr Walter.",
+		},
+	];
+	
+	let center = "<center>";
+	
+	for (let i = 0; i < data.length; i++) {
+		let group = data[i].group;
+			if (group == undefined)
+			{
+				center +=
+`
+<a caption="${data[i].caption}" rel="a" class="fancybox tooltip" 
+href="//cache.getlazarus.org/images/mary/large/${data[i].image}"><img src="//cache.getlazarus.org/images/mary/thumb/${data[i].image}"></a>
+`;
+			}
+			else
+			{
+				center += `<p>${group}</p>`
+			}
+
+	}
+	center += "</center>";
+
+	document.querySelector(".gallery").innerHTML = center;
+	$(".fancybox").fancybox({ scrolling: "yes", });	
+}
+
+showcase();
+	
+</script>	
+
+
+	
+</body>
+</html>
+<head>
